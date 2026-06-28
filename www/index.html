@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Titan Timer Controller</title>
     <style>
         body {
@@ -43,7 +43,7 @@
     <script>
         function startOverlay() {
             if (window.overlay) {
-                // ২. overlay.html ফাইলটি লোড করবে
+                // Load overlay.html file
                 window.overlay.open('overlay.html', function (overlayWebView) {
                     console.log("Overlay started");
                 }, function (err) {

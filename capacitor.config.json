@@ -2,6 +2,7 @@
   "appId": "com.titan.floating.timer",
   "appName": "Titan Timer",
   "webDir": "www",
+  "bundledWebRuntime": false,
   "server": {
     "androidScheme": "https"
   },
@@ -9,5 +10,9 @@
     "SplashScreen": {
       "launchShowDuration": 0
     }
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true
   }
 }
