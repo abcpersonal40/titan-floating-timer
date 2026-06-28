@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Titan Timer</title>
     <style>
         body {
@@ -40,7 +40,7 @@
         .btn-start { background: #2962FF; color: white; }
         .btn-stop { background: #FF1744; color: white; }
         
-        /* পারমিশন বাটন (লুকানো থাকবে) */
+        /* Permission button (hidden by default) */
         .btn-fix { 
             background: #FF9100; 
             color: black; 
@@ -62,17 +62,17 @@
 
     <h2>⏱️ Titan Floating Timer</h2>
 
-    <!-- ১. ফিক্স বাটন (যদি পারমিশন না থাকে) -->
+    <!-- 1. Fix button (if permission is missing) -->
     <button id="fixBtn" class="btn-fix" onclick="openSettings()">
         ⚠️ Allow 'Display Over Apps'
     </button>
 
-    <!-- ২. স্টার্ট বাটন -->
+    <!-- 2. Start button -->
     <button id="startBtn" class="btn-start" onclick="startOverlay()" disabled>
         ⏳ System Loading...
     </button>
     
-    <!-- ৩. স্টপ বাটন -->
+    <!-- 3. Stop button -->
     <button class="btn-stop" onclick="stopOverlay()">
         🔴 Stop Timer
     </button>
@@ -82,11 +82,11 @@
     <script>
         let isReady = false;
 
-        // অ্যাপ রেডি হওয়া পর্যন্ত অপেক্ষা
+        // Wait for app to be ready
         document.addEventListener('deviceready', () => {
             console.log("Device Ready");
             
-            // ১. প্লাগিন চেক করা
+            // 1. Check plugin
             if (window.overlay) {
                 isReady = true;
                 const btn = document.getElementById('startBtn');
@@ -98,30 +98,30 @@
             }
         }, false);
 
-        // ২. টাইমার চালু করা
+        // 2. Start the timer
         function startOverlay() {
             if (!isReady) return;
 
-            // ওভারলে ওপেন করার চেষ্টা
+            // Try to open overlay
             window.overlay.open('overlay.html', function () {
-                // সাকসেস
+                // Success
                 document.getElementById('status').innerText = "Overlay is Running";
-                document.getElementById('fixBtn').style.display = 'none'; // ফিক্স বাটন লুকান
+                document.getElementById('fixBtn').style.display = 'none'; // Hide fix button
             }, function (err) {
-                // ফেইল (মানে পারমিশন নাই)
+                // Fail (permission missing)
                 document.getElementById('status').innerText = "Permission Missing!";
                 document.getElementById('status').style.color = "orange";
                 
-                // ফিক্স বাটন দেখান
+                // Show fix button
                 document.getElementById('fixBtn').style.display = 'flex';
                 alert("Permission Required! Click the Orange Button.");
             });
         }
 
-        // ৩. সরাসরি সেটিংসে নিয়ে যাওয়া
+        // 3. Open settings directly
         function openSettings() {
-            if (window.cordova && window.cordova.plugins.settings) {
-                // অ্যান্ড্রয়েড সেটিংসে নিয়ে যাবে
+            if (window.cordova && window.cordova.plugins && window.cordova.plugins.settings) {
+                // Open Android settings
                 window.cordova.plugins.settings.open("action_manage_overlay_permission", 
                     () => console.log("Settings Opened"),
                     () => alert("Please go to Settings > Apps > Titan Timer manually.")
